@@ -1,24 +1,25 @@
-import 'dotenv/config';
-
-import {
-  Injectable,
-  OnModuleDestroy,
-} from '@nestjs/common';
-
-import { PrismaClient } from '../../../generated/users/client';
-import { PrismaPg } from '@prisma/adapter-pg';
+import { Injectable, OnModuleInit, OnModuleDestroy } from '@nestjs/common';
+import { PrismaMariaDb } from '@prisma/adapter-mariadb';
+import { PrismaClient } from '../../../generated/users/client'; // mantenha o seu caminho original
 
 @Injectable()
 export class PrismaService
   extends PrismaClient
-  implements OnModuleDestroy {
-
+  implements OnModuleInit, OnModuleDestroy
+{
   constructor() {
-    const adapter = new PrismaPg({
-      connectionString: process.env.USERS_DATABASE_URL!,
+    const adapter = new PrismaMariaDb({
+      host: 'localhost',
+      port: 3306,
+      user: 'root',
+      database: 'users_db',
+      connectionLimit: 5,
     });
-
     super({ adapter });
+  }
+
+  async onModuleInit() {
+    await this.$connect();
   }
 
   async onModuleDestroy() {
