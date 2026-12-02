@@ -269,7 +269,7 @@ npm install -g @nestjs/cli
 ## 8.1 Clone o repositório
 
 ```bash
-git clone https://github.com/matheuspessoa14/academic-microservicos.git
+git clone https://github.com/matheus-ribeiro021/academic-microservicos.git
 ```
 
 ## 8.2 Acesse a pasta
